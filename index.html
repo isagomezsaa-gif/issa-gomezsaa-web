@@ -1,0 +1,1104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Isabela Gomez — Colombiana en Australia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:         #F2FAFB;
+      --bg2:        #E4F5F8;
+      --bg3:        #D0EEF3;
+      --water:      #0BB5CC;
+      --water-deep: #0891A0;
+      --water-lt:   #5FD3E3;
+      --water-pale: #B8EDF2;
+      --sunset:     #F4845F;
+      --sunset-lt:  #F9A87E;
+      --ink:        #102E36;
+      --muted:      #4E7A86;
+      --white:      #FDFFFE;
+      --stone:      #BDDDE3;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ─────────────────────────────── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.3rem 3rem;
+      background: rgba(242,250,251,0.90);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(11,181,204,0.15);
+    }
+
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.3rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.77rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.22s;
+    }
+
+    .nav-links a:hover { color: var(--water); }
+
+    .nav-cta {
+      font-size: 0.74rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 0.6rem 1.4rem;
+      background: var(--water);
+      color: var(--white);
+      text-decoration: none;
+      border-radius: 2px;
+      transition: background 0.22s;
+    }
+
+    .nav-cta:hover { background: var(--water-deep); }
+
+    /* ── HERO ────────────────────────────── */
+    #hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      padding-top: 72px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-left {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 5rem 4rem 5rem 5rem;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.71rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--water);
+      margin-bottom: 1.8rem;
+    }
+
+    .hero-tag::before {
+      content: '';
+      display: block;
+      width: 28px;
+      height: 1px;
+      background: var(--water);
+    }
+
+    .hero-name {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(3.4rem, 7vw, 6.2rem);
+      line-height: 1.0;
+      color: var(--ink);
+      margin-bottom: 0.3rem;
+    }
+
+    .hero-name em {
+      font-style: italic;
+      color: var(--water);
+    }
+
+    .hero-subtitle {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.1rem, 2vw, 1.45rem);
+      font-style: italic;
+      color: var(--muted);
+      margin-bottom: 2rem;
+      font-weight: 300;
+    }
+
+    .hero-bio {
+      font-size: 0.95rem;
+      color: var(--muted);
+      max-width: 400px;
+      line-height: 1.78;
+      margin-bottom: 2.6rem;
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 2.5rem;
+      margin-bottom: 2.4rem;
+    }
+
+    .stat-item { display: flex; flex-direction: column; }
+
+    .stat-number {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem;
+      font-weight: 500;
+      color: var(--ink);
+      line-height: 1;
+    }
+
+    .stat-label {
+      font-size: 0.68rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 0.25rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      padding: 0.85rem 2rem;
+      background: var(--water);
+      color: var(--white);
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border-radius: 2px;
+      transition: all 0.22s;
+    }
+
+    .btn-primary:hover {
+      background: var(--water-deep);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 24px rgba(11,181,204,0.22);
+    }
+
+    .btn-outline {
+      display: inline-block;
+      padding: 0.85rem 2rem;
+      border: 1.5px solid var(--stone);
+      color: var(--ink);
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border-radius: 2px;
+      transition: all 0.22s;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--water);
+      color: var(--water);
+    }
+
+    .hero-right {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-img-wrap {
+      position: absolute;
+      inset: 0;
+    }
+
+    .hero-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+    }
+
+    .hero-img-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to right, var(--bg) 0%, transparent 20%);
+    }
+
+    .hero-badge {
+      position: absolute;
+      bottom: 2.5rem;
+      right: 2.5rem;
+      background: rgba(242,250,251,0.92);
+      backdrop-filter: blur(10px);
+      padding: 0.9rem 1.4rem;
+      border-radius: 4px;
+      border: 1px solid rgba(11,181,204,0.25);
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+      z-index: 3;
+    }
+
+    .badge-label {
+      font-size: 0.63rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .badge-value {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem;
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    .hero-scroll {
+      position: absolute;
+      bottom: 2.5rem;
+      left: 5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      font-size: 0.67rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--muted);
+      z-index: 3;
+    }
+
+    .scroll-line {
+      width: 40px;
+      height: 1px;
+      background: var(--stone);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .scroll-line::after {
+      content: '';
+      position: absolute;
+      top: 0; left: -100%;
+      width: 100%;
+      height: 100%;
+      background: var(--water);
+      animation: scrollline 2s ease-in-out infinite;
+    }
+
+    @keyframes scrollline {
+      0%   { left: -100%; }
+      50%  { left: 0%; }
+      100% { left: 100%; }
+    }
+
+    /* ── TICKER ──────────────────────────── */
+    .ticker-wrap {
+      overflow: hidden;
+      background: var(--water);
+      padding: 0.75rem 0;
+    }
+
+    .ticker {
+      display: flex;
+      gap: 3rem;
+      animation: ticker 22s linear infinite;
+      white-space: nowrap;
+    }
+
+    .ticker-item {
+      font-size: 0.68rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(253,255,254,0.75);
+      flex-shrink: 0;
+    }
+
+    .ticker-dot { color: rgba(253,255,254,0.38); }
+
+    @keyframes ticker {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+
+    /* ── SECTION SHARED ──────────────────── */
+    section { position: relative; }
+
+    .section-label {
+      font-size: 0.67rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--water);
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      margin-bottom: 1.1rem;
+    }
+
+    .section-label::after {
+      content: '';
+      display: block;
+      width: 30px;
+      height: 1px;
+      background: var(--water);
+    }
+
+    .section-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(2.1rem, 4.5vw, 3.6rem);
+      line-height: 1.1;
+      color: var(--ink);
+      margin-bottom: 1.2rem;
+    }
+
+    .section-title em {
+      font-style: italic;
+      color: var(--water);
+    }
+
+    /* ── ABOUT ───────────────────────────── */
+    #about {
+      padding: 7rem 5rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6rem;
+      align-items: center;
+      background: var(--white);
+    }
+
+    .about-img-stack {
+      position: relative;
+      height: 580px;
+    }
+
+    .about-img-main {
+      position: absolute;
+      top: 0; left: 0;
+      width: 78%;
+      height: 88%;
+      object-fit: cover;
+      object-position: center top;
+      border-radius: 3px;
+      box-shadow: 12px 16px 40px rgba(16,46,54,0.10);
+    }
+
+    .about-img-accent {
+      position: absolute;
+      bottom: 0; right: 0;
+      width: 52%;
+      height: 52%;
+      object-fit: cover;
+      object-position: center;
+      border-radius: 3px;
+      border: 5px solid var(--white);
+      box-shadow: 6px 8px 24px rgba(16,46,54,0.09);
+    }
+
+    .about-water-block {
+      position: absolute;
+      top: -1.5rem;
+      left: -1.5rem;
+      width: 80px;
+      height: 80px;
+      background: var(--water);
+      z-index: -1;
+      border-radius: 2px;
+      opacity: 0.6;
+    }
+
+    .about-content { padding-top: 1rem; }
+
+    .about-text {
+      font-size: 1rem;
+      color: var(--muted);
+      line-height: 1.82;
+      margin-bottom: 1.4rem;
+    }
+
+    .about-text strong { color: var(--ink); font-weight: 500; }
+
+    .about-highlights {
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+      margin-top: 1.8rem;
+    }
+
+    .highlight-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.8rem;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .highlight-dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--water);
+      margin-top: 0.52rem;
+      flex-shrink: 0;
+    }
+
+    /* ── MOMENTOS ────────────────────────── */
+    #momentos {
+      padding: 7rem 5rem;
+      background: var(--bg2);
+    }
+
+    .momentos-header {
+      text-align: center;
+      max-width: 560px;
+      margin: 0 auto 4rem;
+    }
+
+    .momentos-header .section-label { justify-content: center; }
+
+    .momentos-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .momento-card {
+      background: var(--white);
+      border-radius: 4px;
+      overflow: hidden;
+      border: 1px solid rgba(11,181,204,0.15);
+      transition: all 0.3s;
+    }
+
+    .momento-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 14px 40px rgba(11,181,204,0.14);
+      border-color: var(--water-lt);
+    }
+
+    .momento-img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .momento-body { padding: 1.5rem; }
+
+    .momento-flag {
+      font-size: 1.5rem;
+      margin-bottom: 0.5rem;
+      display: block;
+    }
+
+    .momento-place {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.35rem;
+      font-weight: 500;
+      color: var(--ink);
+      margin-bottom: 0.3rem;
+    }
+
+    .momento-tag {
+      display: inline-block;
+      font-size: 0.68rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--water);
+      margin-bottom: 0.7rem;
+    }
+
+    .momento-desc {
+      font-size: 0.84rem;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    /* ── GALERÍA ─────────────────────────── */
+    #galeria {
+      padding: 7rem 5rem;
+      background: var(--ink);
+    }
+
+    #galeria .section-label { color: var(--water-lt); }
+    #galeria .section-label::after { background: var(--water-lt); }
+    #galeria .section-title { color: var(--white); }
+
+    .galeria-header {
+      text-align: center;
+      margin-bottom: 3.5rem;
+    }
+
+    .galeria-header p {
+      font-size: 0.92rem;
+      color: rgba(253,255,254,0.45);
+      margin-top: 0.6rem;
+    }
+
+    .galeria-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      grid-template-rows: 280px 280px;
+      gap: 8px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .galeria-item {
+      overflow: hidden;
+      border-radius: 3px;
+      position: relative;
+    }
+
+    .galeria-item img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+      display: block;
+    }
+
+    .galeria-item:hover img { transform: scale(1.06); }
+
+    .galeria-item:first-child { grid-row: span 2; }
+
+    /* ── CONNECT ─────────────────────────── */
+    #connect {
+      padding: 7rem 5rem;
+      background: var(--bg);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6rem;
+      align-items: center;
+    }
+
+    .connect-left .section-title { margin-bottom: 1rem; }
+
+    .connect-left p {
+      font-size: 0.95rem;
+      color: var(--muted);
+      line-height: 1.8;
+      margin-bottom: 2.4rem;
+      max-width: 400px;
+    }
+
+    .connect-channels {
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+
+    .connect-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .connect-icon-wrap {
+      width: 42px; height: 42px;
+      border-radius: 50%;
+      background: var(--bg2);
+      border: 1px solid var(--stone);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+
+    .connect-detail { display: flex; flex-direction: column; }
+
+    .connect-label {
+      font-size: 0.63rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .connect-value {
+      font-size: 0.9rem;
+      color: var(--ink);
+    }
+
+    .connect-value a {
+      color: var(--ink);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .connect-value a:hover { color: var(--water); }
+
+    /* ── FORM ────────────────────────────── */
+    .connect-form {
+      background: var(--white);
+      padding: 2.5rem;
+      border-radius: 4px;
+      border: 1px solid rgba(11,181,204,0.18);
+      box-shadow: 0 8px 32px rgba(16,46,54,0.05);
+    }
+
+    .form-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      font-weight: 500;
+      color: var(--ink);
+      margin-bottom: 0.25rem;
+    }
+
+    .form-subtitle {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 1.8rem;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      margin-bottom: 1rem;
+    }
+
+    label {
+      font-size: 0.67rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    input, textarea {
+      background: var(--bg);
+      border: 1.5px solid var(--bg3);
+      border-radius: 2px;
+      padding: 0.72rem 1rem;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.87rem;
+      color: var(--ink);
+      outline: none;
+      transition: border-color 0.2s;
+      width: 100%;
+    }
+
+    input:focus, textarea:focus { border-color: var(--water); }
+    textarea { resize: vertical; min-height: 96px; }
+
+    .form-submit {
+      width: 100%;
+      padding: 0.9rem;
+      background: var(--water);
+      color: var(--white);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.77rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      border: none;
+      border-radius: 2px;
+      cursor: pointer;
+      transition: all 0.22s;
+      margin-top: 0.4rem;
+    }
+
+    .form-submit:hover {
+      background: var(--water-deep);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 18px rgba(11,181,204,0.28);
+    }
+
+    /* ── FOOTER ──────────────────────────── */
+    footer {
+      background: var(--ink);
+      padding: 2.2rem 5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1px solid rgba(11,181,204,0.1);
+    }
+
+    .footer-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.15rem;
+      color: rgba(253,255,254,0.65);
+    }
+
+    .footer-copy {
+      font-size: 0.7rem;
+      color: rgba(253,255,254,0.28);
+      letter-spacing: 0.06em;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 1.8rem;
+      list-style: none;
+    }
+
+    .footer-links a {
+      font-size: 0.7rem;
+      color: rgba(253,255,254,0.38);
+      text-decoration: none;
+      letter-spacing: 0.06em;
+      transition: color 0.2s;
+    }
+
+    .footer-links a:hover { color: var(--water-lt); }
+
+    /* ── ANIMATIONS ──────────────────────── */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity 0.72s ease, transform 0.72s ease;
+    }
+
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+    .fade-up:nth-child(2) { transition-delay: 0.10s; }
+    .fade-up:nth-child(3) { transition-delay: 0.20s; }
+    .fade-up:nth-child(4) { transition-delay: 0.30s; }
+
+    /* ── RESPONSIVE ──────────────────────── */
+    @media (max-width: 900px) {
+      nav { padding: 1.1rem 1.5rem; }
+      .nav-links { display: none; }
+
+      #hero { grid-template-columns: 1fr; min-height: auto; }
+      .hero-right { height: 65vw; }
+      .hero-left { padding: 2.5rem 1.5rem; }
+      .hero-img-overlay { background: linear-gradient(to top, var(--bg) 0%, transparent 40%); }
+
+      #about { grid-template-columns: 1fr; padding: 4rem 1.5rem; gap: 3rem; }
+      .about-img-stack { height: 72vw; }
+
+      #momentos { padding: 4rem 1.5rem; }
+      .momentos-grid { grid-template-columns: 1fr; }
+
+      #galeria { padding: 4rem 1.5rem; }
+      .galeria-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+      .galeria-item:first-child { grid-row: span 1; }
+
+      #connect { grid-template-columns: 1fr; padding: 4rem 1.5rem; gap: 3rem; }
+
+      footer { flex-direction: column; gap: 1rem; padding: 2rem 1.5rem; text-align: center; }
+      .footer-links { justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ════════════════ NAV ════════════════ -->
+<nav>
+  <a href="#" class="nav-logo">Isabela Gomez</a>
+  <ul class="nav-links">
+    <li><a href="#about">Sobre mí</a></li>
+    <li><a href="#momentos">Viajes</a></li>
+    <li><a href="#galeria">Galería</a></li>
+    <li><a href="#connect">Conecta</a></li>
+  </ul>
+  <a href="#connect" class="nav-cta">Escríbeme</a>
+</nav>
+
+<!-- ════════════════ HERO ════════════════ -->
+<section id="hero">
+  <div class="hero-left">
+    <span class="hero-tag">Colombiana · Australia</span>
+    <h1 class="hero-name">Isabela<br><em>Gomez</em></h1>
+    <p class="hero-subtitle">Viajera · Aventurera · Libre</p>
+    <p class="hero-bio">
+      Colombiana que decidió cruzar el océano con una mochila y muchas ganas.
+      Un año en Australia, Bali en solitario, y la certeza de que los límites
+      solo existen si los aceptas.
+    </p>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <span class="stat-number">1 año</span>
+        <span class="stat-label">En Australia</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-number">Solo</span>
+        <span class="stat-label">Viajera</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-number">10+</span>
+        <span class="stat-label">Destinos</span>
+      </div>
+    </div>
+    <div class="hero-actions">
+      <a href="#momentos" class="btn-primary">Ver mis viajes</a>
+      <a href="#connect" class="btn-outline">Hablemos</a>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="hero-img-wrap">
+      <img src="C:/Users/isago/Downloads/e5d983cd-8c1c-482d-967a-b4387d6170db.png" alt="Isabela Gomez"
+           onerror="this.src='assets/post-1.jpg'" />
+    </div>
+    <div class="hero-img-overlay"></div>
+    <div class="hero-badge">
+      <span class="badge-label">Actualmente en</span>
+      <span class="badge-value">Australia 🌊</span>
+    </div>
+  </div>
+
+  <div class="hero-scroll">
+    <span class="scroll-line"></span>
+    Scroll para explorar
+  </div>
+</section>
+
+<!-- ════════════════ TICKER ════════════════ -->
+<div class="ticker-wrap">
+  <div class="ticker">
+    <span class="ticker-item">Colombia</span><span class="ticker-dot">✦</span>
+    <span class="ticker-item">Australia</span><span class="ticker-dot">✦</span>
+    <span class="ticker-item">Bali</span><span class="ticker-dot">✦</span>
+    <span class="ticker-item">Solo Travel</span><span class="ticker-dot">✦</span>
+    <span class="ticker-item">Aventura</span><span class="ticker-dot">✦</span>
+    <span class="ticker-item">Fitness</span><span class="ticker-dot">✦</span>
+    <span class="ticker-item">Libertad</span><span class="ticker-dot">✦</span>
+    <span class="ticker-item">Explorar</span><span class="ticker-dot">✦</span>
+    <!-- duplicado para loop sin corte -->
+    <span class="ticker-item">Colombia</span><span class="ticker-dot">✦</span>
+    <span class="ticker-item">Australia</span><span class="ticker-dot">✦</span>
+    <span class="ticker-item">Bali</span><span class="ticker-dot">✦</span>
+    <span class="ticker-item">Solo Travel</span><span class="ticker-dot">✦</span>
+    <span class="ticker-item">Aventura</span><span class="ticker-dot">✦</span>
+    <span class="ticker-item">Fitness</span><span class="ticker-dot">✦</span>
+    <span class="ticker-item">Libertad</span><span class="ticker-dot">✦</span>
+    <span class="ticker-item">Explorar</span><span class="ticker-dot">✦</span>
+  </div>
+</div>
+
+<!-- ════════════════ ABOUT ════════════════ -->
+<section id="about">
+  <div class="about-img-stack fade-up">
+    <div class="about-water-block"></div>
+    <img class="about-img-main"
+         src="C:/Users/isago/Downloads/dressing-room-selfie-green-dress.jpeg"
+         alt="Isabela Gomez"
+         onerror="this.src='assets/post-5.jpg'" />
+    <img class="about-img-accent"
+         src="C:/Users/isago/Downloads/outdoor-park-photo.jpg"
+         alt="Isabela al aire libre"
+         onerror="this.src='assets/post-2.jpg'" />
+  </div>
+
+  <div class="about-content fade-up">
+    <span class="section-label">Sobre mí</span>
+    <h2 class="section-title">La terreneitor<br><em>de la familia.</em></h2>
+    <p class="about-text">
+      Soy <strong>Isabela</strong> — colombiana, hermana mayor de 10, y la primera de mi familia en cruzar el océano. Salir no fue fácil, pero detrás del miedo solo había libertad.
+    </p>
+    <p class="about-text">
+      Llevo un año viviendo en <strong>Australia</strong>, viajando sola, empujando mis límites físicos y mentales. Me apasiona la vida activa, conocer gente nueva, y demostrarme a mí misma que no hay techo.
+    </p>
+    <p class="about-text">
+      No soy perfecta ni lo pretendo. Soy auténtica, insaciable, y completamente enamorada de este mundo tan grande.
+    </p>
+    <div class="about-highlights">
+      <div class="highlight-item">
+        <span class="highlight-dot"></span>
+        <span>Primer viaje en solitario: Bali, Indonesia</span>
+      </div>
+      <div class="highlight-item">
+        <span class="highlight-dot"></span>
+        <span>Un año recorriendo Australia de punta a punta</span>
+      </div>
+      <div class="highlight-item">
+        <span class="highlight-dot"></span>
+        <span>Bilingüe — español e inglés</span>
+      </div>
+      <div class="highlight-item">
+        <span class="highlight-dot"></span>
+        <span>Apasionada del fitness, la naturaleza y la buena vibra</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════ MOMENTOS ════════════════ -->
+<section id="momentos">
+  <div class="momentos-header fade-up">
+    <span class="section-label" style="justify-content:center;">Mis viajes</span>
+    <h2 class="section-title" style="text-align:center;">Momentos que<br><em>me formaron</em></h2>
+  </div>
+
+  <div class="momentos-grid">
+    <div class="momento-card fade-up">
+      <img class="momento-img" src="assets/post-8.jpg" alt="Bali"
+           onerror="this.style.background='#B8EDF2'; this.style.height='220px'" />
+      <div class="momento-body">
+        <span class="momento-flag">🇮🇩</span>
+        <p class="momento-place">Bali, Indonesia</p>
+        <span class="momento-tag">Primer viaje solo</span>
+        <p class="momento-desc">
+          Me fui sola por primera vez en mi vida. Sin red de seguridad, solo confiando en mí. Bali me enseñó que detrás del miedo solo hay libertad.
+        </p>
+      </div>
+    </div>
+
+    <div class="momento-card fade-up">
+      <img class="momento-img" src="assets/post-6.jpg" alt="Australia"
+           onerror="this.style.background='#5FD3E3'; this.style.height='220px'" />
+      <div class="momento-body">
+        <span class="momento-flag">🇦🇺</span>
+        <p class="momento-place">Australia</p>
+        <span class="momento-tag">Un año de vida</span>
+        <p class="momento-desc">
+          Un año entero explorando este país increíble. Playas, desiertos, ciudades. Australia cambió mi perspectiva de todo.
+        </p>
+      </div>
+    </div>
+
+    <div class="momento-card fade-up">
+      <img class="momento-img" src="assets/post-2.jpg" alt="Fitness"
+           onerror="this.style.background='#F9A87E'; this.style.height='220px'" />
+      <div class="momento-body">
+        <span class="momento-flag">💪</span>
+        <p class="momento-place">El proceso</p>
+        <span class="momento-tag">Un año de disciplina</span>
+        <p class="momento-desc">
+          Primer pull-up sin ayuda. Prueba de que confiar en el proceso funciona. Si te lo propones, lo conseguís.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════ GALERÍA ════════════════ -->
+<section id="galeria">
+  <div class="galeria-header fade-up">
+    <span class="section-label" style="justify-content:center;">Galería</span>
+    <h2 class="section-title">Desde todos<br><em>los rincones</em></h2>
+    <p>Fotos reales de mis aventuras — sin filtros, sin postureo</p>
+  </div>
+
+  <div class="galeria-grid">
+    <div class="galeria-item"><img src="assets/post-1.jpg"  alt="" onerror="this.style.background='#0BB5CC'"></div>
+    <div class="galeria-item"><img src="assets/post-3.jpg"  alt="" onerror="this.style.background='#5FD3E3'"></div>
+    <div class="galeria-item"><img src="assets/post-9.jpg"  alt="" onerror="this.style.background='#F4845F'"></div>
+    <div class="galeria-item"><img src="assets/post-4.jpg"  alt="" onerror="this.style.background='#B8EDF2'"></div>
+    <div class="galeria-item"><img src="assets/post-7.jpg"  alt="" onerror="this.style.background='#0891A0'"></div>
+  </div>
+</section>
+
+<!-- ════════════════ CONNECT ════════════════ -->
+<section id="connect">
+  <div class="connect-left fade-up">
+    <span class="section-label">Hablemos</span>
+    <h2 class="section-title">¿Seguimos<br><em>la aventura?</em></h2>
+    <p>
+      Si algo de lo que comparto te inspira, o simplemente quieres saber dónde estoy ahora mismo — escríbeme. Siempre respondo.
+    </p>
+    <div class="connect-channels">
+      <div class="connect-item">
+        <div class="connect-icon-wrap">✉️</div>
+        <div class="connect-detail">
+          <span class="connect-label">Email</span>
+          <span class="connect-value">
+            <a href="mailto:isa.gomez.saa@gmail.com">isa.gomez.saa@gmail.com</a>
+          </span>
+        </div>
+      </div>
+      <div class="connect-item">
+        <div class="connect-icon-wrap">📸</div>
+        <div class="connect-detail">
+          <span class="connect-label">Instagram</span>
+          <span class="connect-value">
+            <a href="https://www.instagram.com/issa_gomezsaa/" target="_blank">@issa_gomezsaa</a>
+          </span>
+        </div>
+      </div>
+      <div class="connect-item">
+        <div class="connect-icon-wrap">📍</div>
+        <div class="connect-detail">
+          <span class="connect-label">Ubicación actual</span>
+          <span class="connect-value">Australia</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="connect-form fade-up">
+    <p class="form-title">Escríbeme</p>
+    <p class="form-subtitle">Te respondo en menos de 24 horas.</p>
+    <div class="form-row">
+      <div class="form-group">
+        <label for="fname">Nombre</label>
+        <input type="text" id="fname" placeholder="Tu nombre" />
+      </div>
+      <div class="form-group">
+        <label for="origin">De dónde eres</label>
+        <input type="text" id="origin" placeholder="País / Ciudad" />
+      </div>
+    </div>
+    <div class="form-group">
+      <label for="email">Email</label>
+      <input type="email" id="email" placeholder="tu@email.com" />
+    </div>
+    <div class="form-group">
+      <label for="message">Tu mensaje</label>
+      <textarea id="message" placeholder="Cuéntame — ¿qué te trajo hasta aquí?"></textarea>
+    </div>
+    <button class="form-submit" onclick="handleSubmit(event)">Enviar mensaje →</button>
+  </div>
+</section>
+
+<!-- ════════════════ FOOTER ════════════════ -->
+<footer>
+  <span class="footer-logo">Isabela Gomez</span>
+  <span class="footer-copy">© 2026 · Colombiana en Australia · @issa_gomezsaa</span>
+  <ul class="footer-links">
+    <li><a href="#about">Sobre mí</a></li>
+    <li><a href="#momentos">Viajes</a></li>
+    <li><a href="#galeria">Galería</a></li>
+    <li><a href="#connect">Conecta</a></li>
+  </ul>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(el => {
+      if (el.isIntersecting) el.target.classList.add('visible');
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  function handleSubmit(e) {
+    e.preventDefault();
+    const btn = e.target;
+    btn.textContent = 'Mensaje enviado ✓';
+    btn.style.background = '#0891A0';
+    btn.disabled = true;
+  }
+</script>
+</body>
+</html>
